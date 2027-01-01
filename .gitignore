@@ -1,0 +1,13 @@
+__pycache__/
+*.pt
+*.bin
+*.safetensors
+*.env
+*.log
+.venv/
+results/
+data/
+checkpoints/
+*.jsonl
+*.csv
+.ruff_cache/
