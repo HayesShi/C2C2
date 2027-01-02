@@ -19,20 +19,29 @@ git -C ../C2C checkout 5eac72b90faf7b3dc2638e874fe7cba1e74c8bcf
 export PYTHONPATH="$PWD/../C2C:$PYTHONPATH"
 ```
 
-## Inference
+## Checkpoints
 
-Supply the backbone and its trained communication checkpoint. The checkpoint stores communication weights in `modules` and the report scorer in `focus`. Use `--scorer` for a separate file containing `prior`, `bias` and `gain`.
+Save the checkpoint for your backbone in `checkpoints/`. Each file includes the report scorer.
+
+| Backbone | Task | Checkpoint |
+|---|---|---|
+| Qwen3-8B | HiddenBench | [qwen3-8b.pt](https://github.com/HayesShi/C2C2/releases/download/v1.0.0/qwen3-8b.pt) |
+| Qwen3-14B | HiddenBench | [qwen3-14b.pt](https://github.com/HayesShi/C2C2/releases/download/v1.0.0/qwen3-14b.pt) |
+| Qwen2.5-7B-Instruct | Two-agent QA | [qwen2.5-7b-instruct.pt](https://github.com/HayesShi/C2C2/releases/download/v1.0.0/qwen2.5-7b-instruct.pt) |
+| Qwen3-4B | Three-agent QA | [qwen3-4b.pt](https://github.com/HayesShi/C2C2/releases/download/v1.0.0/qwen3-4b.pt) |
+
+## Inference
 
 ```bash
 python -m c2c2 hiddenbench --model Qwen/Qwen3-8B \
-  --checkpoint checkpoints/hiddenbench.pt --input data/hiddenbench.jsonl
+  --checkpoint checkpoints/qwen3-8b.pt --input data/hiddenbench.jsonl
 
 python -m c2c2 quasar-t --model Qwen/Qwen2.5-7B-Instruct \
-  --checkpoint checkpoints/two-agent.pt --scorer checkpoints/two-agent-scorer.pt \
+  --checkpoint checkpoints/qwen2.5-7b-instruct.pt \
   --input data/quasar-t.jsonl
 
 python -m c2c2 musique --model Qwen/Qwen3-4B \
-  --checkpoint checkpoints/three-agent.pt --scorer checkpoints/three-agent-scorer.pt \
+  --checkpoint checkpoints/qwen3-4b.pt \
   --input data/musique.jsonl
 ```
 
@@ -49,7 +58,7 @@ The CLI writes one JSON object per line with `id`, decoded `outputs` in receiver
 ```python
 from c2c2 import C2C2
 
-agent = C2C2(model, tokenizer, "musique", checkpoint, scorer)
+agent = C2C2(model, tokenizer, "musique", checkpoint)
 prediction = agent.three_agent_qa(question, passages)
 ```
 
